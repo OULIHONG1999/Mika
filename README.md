@@ -2,194 +2,154 @@
 
 <img src="docs/media/logo.png" alt="Mika" width="88" />
 
-# Mika
+# Mika（个人 Fork）
 
-**An AI assistant on your phone: say what you need, and it works your apps and the web until it's done.**
+**上游 [wangzan101/Mika](https://github.com/wangzan101/Mika)：一个跑在 Android 手机上的 on-device AI agent——说一句话，它自己在后台虚拟屏上操作 App 和网页把事情做完。**
 
-It works on a hidden background screen, so you can keep using your phone.
-
-<a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-Android%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" /></a>
-
-<a href="https://github.com/wangzan101/Mika/stargazers"><img src="https://img.shields.io/github/stars/wangzan101/Mika?style=flat&logo=github&label=Star&color=1f6feb" alt="stars" /></a>
-<a href="https://github.com/wangzan101/Mika/releases"><img src="https://img.shields.io/github/downloads/wangzan101/Mika/total?label=downloads&color=2ea043" alt="downloads" /></a>
-<a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/github/v/release/wangzan101/Mika?include_prereleases&label=version" alt="version" /></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-lightgrey" alt="license" /></a>
-
-<br/>
-
-<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/daily?language=Kotlin" alt="#1 Kotlin Repository of the Day" width="250" height="55" /></a>
-<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/weekly?language=Kotlin" alt="#1 Kotlin Repository of the Week" width="250" height="55" /></a>
-<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/daily" alt="#5 Repository of the Day" width="250" height="55" /></a>
-
-<br/>
-
-English · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-Hant.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Español](docs/readme/README.es.md)
-
-<br/>
-
-<img src="docs/media/wechat-send-side.gif" alt="From one sentence, Mika opens WeChat on its background screen, finds the contact and sends the message" width="640" />
-
-<sub>"Send a message to File Transfer": Mika's chat on the left, each step on its background screen on the right (4× speed; chat list blurred)</sub>
+本仓库是它的 Fork。**应用代码、构建脚本、资源文件全部来自上游，本仓库只新增了 `docs/` 下的设计文档与同步记录**；与上游保持 `git pull --ff-only` 的跟随关系。
 
 </div>
 
-## Get things done with one sentence
+## 本仓库相对上游做了什么
 
-<table>
-<tr>
-<td align="center" width="33%"><img src="docs/media/wechat-group.gif" width="230" alt="Reads through a WeChat group and summarizes today's chat" /><br/><b>"What did the group talk about today?"</b><br/><sub>Scrolls through the chat in the background, then sums it up</sub></td>
-<td align="center" width="33%"><img src="docs/media/amazon-cart.gif" width="230" alt="Picks a charger on a shopping site and adds it to the cart" /><br/><b>"A charger under $30, rated 4.5 stars or more"</b><br/><sub>Adds the pick to the cart and stops before checkout</sub></td>
-<td align="center" width="33%"><img src="docs/media/xhs-summary.gif" width="230" alt="Summarizes a creator's recent posts" /><br/><b>"What has this creator posted lately?"</b><br/><sub>Opens the app, reads post by post, then sums it up</sub></td>
-</tr>
-</table>
+以下对比取自 2026-12-07 的 `gh api repos/wangzan101/Mika/compare/main...OULIHONG1999:main`：
 
-<details>
-<summary>More demos</summary>
-
-<table>
-<tr>
-<td align="center" width="33%"><img src="docs/media/boss-greet.gif" width="230" alt="Greets recruiters for 3 jobs on a job site" /><br/>Greets recruiters for 3 jobs on a job site</td>
-<td align="center" width="33%"><img src="docs/media/google-flights.gif" width="230" alt="Finds the cheapest nonstop flight" /><br/>Finds the cheapest nonstop from San Francisco to New York</td>
-<td align="center" width="33%"><img src="docs/media/hacker-news.gif" width="230" alt="Reads out the top 5 stories and their points" /><br/>Reads out the top 5 stories on a news site</td>
-</tr>
-<tr>
-<td align="center"><img src="docs/media/job-greet.jpg" width="230" alt="Finds jobs and greets recruiters" /><br/>Finds jobs and greets recruiters</td>
-<td align="center"><img src="docs/media/music-vip.jpg" width="230" alt="Watches ads to unlock music perks" /><br/>Watches ads to unlock music perks</td>
-<td align="center"><img src="docs/media/food-order.jpg" width="230" alt="Orders takeout with stacked discounts and asks you before paying" /><br/>Orders takeout with stacked discounts, asks before paying</td>
-</tr>
-</table>
-
-</details>
-
-<sub>Several demos use apps popular in China: WeChat is the main messaging app there, and Xiaohongshu (RED) is a lifestyle and social platform. Mika isn't tied to them; it works with any app or website on your phone.</sub>
-
-## Why Mika
-
-| | |
+| 项 | 值 |
 |---|---|
-| 📱 **Leaves your screen alone** | Opens apps, taps, types and scrolls on a separate background screen while you use your phone as usual; tap the small live view whenever you want to watch |
-| 🧩 **Works with any app** | Looks at the screen and finds buttons the way a person does: no app APIs, no per-app integration |
-| 🌐 **Call it from any web page** | In the built-in browser, say what you want on the page you're reading and it works right there; touch the page and it stops |
-| 🧠 **Gets better with use** | Remembers the preferences you tell it, and turns tasks it finishes into skills so next time is faster and steadier |
-| 🔒 **Your data stays on your phone** | There is no Mika server; use your own model API key, or sign in with a ChatGPT, xAI or OpenRouter account |
-| 🆓 **Open source and free** | Apache-2.0, all code public |
+| 关系 | Fork（`parent` = `wangzan101/Mika`，`source` 同），Apache-2.0 |
+| 领先 / 落后 | 领先 3 个提交，落后 1217 个提交（`diverged`） |
+| 本仓库 HEAD | `9dd7cf6c`，2026-11-12 |
+| 改动范围 | 5 个文件，+830 / −0，**全部在 `docs/` 下，无一行代码改动** |
+| 应用版本 | 仍是上游 `app/build.gradle.kts` 里的 `versionName = "0.1.39"`（versionCode 40） |
+| 发布物 | 本 Fork 不提供 Releases，也未随仓库发布 APK |
 
-## Get started in three steps
+新增的 3 个提交依次是：`002a5a66` 新增 NSync 对接文档（表达自省框架 v3.1、情感陪伴计划）、`83030254` 把 fork 上的 `docs/nsync` 并入同步后的主干、`9dd7cf6c` 新增上游同步记录（2026-11-12，164 commit 至 v0.1.39）并补索引。对应文件：
 
-1. **Install**: download the APK from [Releases](https://github.com/wangzan101/Mika/releases/latest).
-2. **Connect a model**: in Settings › Model, pick a provider and enter an API key, or just sign in with an account ([models and sign-in](docs/models.en.md)).
-3. **To operate phone apps**: follow the "Set up phone control" wizard in Settings and pair wireless debugging on the phone once ([setup guide](docs/setup-guide.en.md)). Skip this if you only want chat, web and files.
+```text
+docs/nsync/README.md                              NSync ⇄ Mika 对接索引（41 行）
+docs/nsync/NSync表达自省与载体能力框架_v3.md        话语账本、三层自省、回执契约、载体注册表（378 行）
+docs/nsync/NSync情感陪伴需求与验证计划.md           说话权模型、六载体矩阵、多智能体分工（318 行）
+docs/dev/upstream-sync.md                         每次从上游同步后的可核对记录（92 行）
+docs/dev/README.md                                 +1 行，把 upstream-sync.md 加入索引
+```
 
-Then try saying: "Set alarms for 9:40 and 10:00 tomorrow morning" or "Check the weather at 8 every morning and tell me only if it will rain".
+### 这些文档是什么（不是已实现的功能）
 
-> 💡 Have a computer handy? Send this to the AI agent on it and it will set everything up for you:<br/>
-> `Follow https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.en.md to install Mika on the Android phone connected over USB.`
+`docs/nsync/` 是**设计草案**，明确标注「尚未实现」：
 
-## What it can do
+- **表达自省框架 v3.1**：说前 Intent / 说时 Context / 说后 Outcome 三层自省；话语账本（Utterance Ledger）记录「说过什么」；回执契约五种回应（reply / read_no_reply / ignored / dismissed / counter_ask）；载体能力注册表；自由度分级 L0–L4。
+- **情感陪伴需求与验证计划**：说话权三维模型、六载体矩阵（手机/Mika、通知、手环、桌面端、耳机、嵌入式），Mika 被定位为带宽最高、可追问、可执行的一档。
+- **接口约定（草案）**：`GET /api/companion/context`、`POST /api/companion/utterance`、`POST /api/companion/receipt`、`POST /engram/observe`，文档中写明服务器侧改动受 SSH 未打通阻塞。
 
-| | |
+`docs/dev/upstream-sync.md` 是方法论性质的记录：每次同步后写清「拉了什么、能力缺口有没有真补上、自己提的 issue 走到哪」，结论以全仓 grep 和代码为准，不以 release notes 标题为准。
+
+## 上游项目是什么
+
+Mika 在**隐藏的后台虚拟屏**上操作手机：读屏、点按、输入、滚动都不占你正在用的屏幕，小悬浮胶囊里可随时旁看。它不依赖任何 App 的 API，按人看图找按钮的方式工作；同时内置一个桌面级浏览器和每对话一个 Linux 沙箱。
+
+| 能力 | 说明 |
 |---|---|
-| **Operate apps** | Reads long lists and chat histories, taps and types, shares text into apps; hands logins, verification codes and payments to you |
-| **Browse the web** | A built-in desktop-class browser that keeps you signed in, reads pages, downloads and uploads; paces itself and hands block pages to you |
-| **Your current screen** | Double-tap the floating capsule to send the screen you're looking at: "how should I reply?", "note this down" |
-| **Schedules and conditions** | "Remind me at 9 tomorrow", "do this every Friday"; runs on time in the original conversation |
-| **Jump in or stop anytime** | Keep talking while a task runs to add or correct things (long-press to withdraw or edit one Mika hasn't picked up yet); after a stop it reports where it got to, and "continue" picks up from there |
-| **Hold to talk** | Hold the chat input to speak and edit the words before sending; long-press the floating capsule to speak and release to send. Uses the phone’s built-in speech recognition, or a provider’s speech model if it has none |
-| **Files and computing** | A Linux sandbox per conversation runs Python, Node and shell on the files you send (arm64) |
-| **From your computer** | AI tools on your computer can hand Mika tasks through CLI + Skill or MCP ([use Mika from a computer](docs/computer.en.md)) |
+| 操作 App | 读长列表与聊天记录、点按输入、把文字分享进 App；登录、验证码、付款交回用户 |
+| 浏览网页 | 内置浏览器保持登录态，读页、下载、上传，遇到拦截页交回用户 |
+| 此刻的屏幕 | 双击悬浮胶囊，把当前屏幕发过去问「这条怎么回」 |
+| 定时与条件 | 「明早 9 点提醒我」「每周五做这件事」，在原对话里按时执行 |
+| 插话与停止 | 任务进行中可继续说，长按可撤回尚未被处理的一句；停止后交代做到哪，「继续」接着做 |
+| 文件与计算 | 每对话一个 Linux 沙箱，跑 Python / Node / shell（仅 arm64） |
+| 从电脑使用 | CLI + Skill 或 MCP，把任务交给手机上的 Mika |
 
-By default Mika runs in **Ask mode**: it checks with you only before spending money (placing orders, paying) and just does everything else. You can switch to **Autonomous mode** instead. See [Ask and Autonomous](docs/modes.en.md).
+默认是 **Ask 模式**（只在花钱的那一步问），可切 **Autonomous 模式**。模型服务商由用户自带 Key 或账号登录，**没有 Mika 服务器**，数据只发给你配置的服务商。
 
-For how each of these works and the finer details, see [features in detail](docs/features.en.md).
+## 架构与模块
 
-<details>
-<summary>Apps and websites with built-in usage knowledge (anything not listed still works)</summary>
+两个 Gradle 模块（`settings.gradle.kts`）：
 
-The names are shown as they appear in the knowledge files.
+- **`:core`** — 纯 Kotlin/JVM，不依赖 Android。主循环、工具、能力中平台无关的部分、上下文与压缩、核查、记忆、知识、触发器、运行记录都在这里，可在桌面上用单测 + 假模型跑。提示词与内置知识/技能是它的资源。
+- **`:app`** — Android 宿主。Compose 界面、前台服务、虚拟屏、无障碍、WebView、沙箱、文件存储，以及 `:core` 各接口的 Android 实现（AIDL、`cpp/mikarun`、`jniLibs/arm64-v8a`）。
 
-<!-- generated:knowledge:start -->
-<!-- Generated by ./gradlew updateReadme; do not edit by hand -->
-| Category | Built in |
+另有独立的 Go 网关 `tools/relay/`（可选，用于单用户单设备的公网远程 CLI/MCP，不进 APK）。
+
+```text
+core/src/main/kotlin/com/wangzan101/mika/core/
+  agent/      主循环 AgentLoop 及 ModelCaller、TurnPolicy、StopRules、BatchRunner、IntentGate
+  action/     唯一执行入口 ActionExecutor、审批策略、对外动作节奏
+  cap/        能力（phone / web / sandbox / mcp 客户端），能力之间互不引用
+  tool/       工具引擎 ToolDispatcher、AgentTool、分组展开、SubActions
+  uistate/    读屏状态与等待条件
+  run/        Run / RunInbox / Outbox / Channel 契约
+  memory/  knowledge/  skills/  verify/  eval/  model/  search/  usage/  trace/ …
+  resources/  prompts/{system,roles,tools,entries,capabilities,feedback}
+              knowledge/apps(29) knowledge/sites(24) skills/(6 组)
+app/src/main/java/com/wangzan101/mika/
+  ui/  chat/  capsule/     Compose 界面、对话、悬浮胶囊
+  task/                    TaskService、TaskCenter、排队、恢复、定时
+  cap/{phone,web,sandbox,root}/  能力的 Android 实现
+  browser/  wechat/  calls/  terminal/  voice/  mcp/  takeover/  selfcheck/  settings/ …
+  cpp/mikarun/            沙箱启动器（超时、断网、伪终端）
+  assets/runtime/         rootfs.tar.xz（Alpine 最小根文件系统 + Python/Node）
+tools/{mika,relay,sandbox,i18n,mika-feishu}/   Python CLI、Go 网关、沙箱构建、翻译、飞书连接器
+eval/tasks/                                    真机评测题库（128 个 JSON）
+openspec/changes/                              两个变更提案（computer-link-port、fix-361-user-ca-trust）
+docs/                                          用户文档 + docs/dev/ + docs/nsync/（本 Fork 新增）
+```
+
+包依赖方向有测试守着：`PackageDependencyTest` 检查「能力依赖核心、核心不引用能力、能力之间互不引用」，只有装配层 `core/assembly/` 同时认识多种能力。
+
+## 构建
+
+依赖 Java 17（`jvmToolchain(17)`）、Android SDK `compileSdk 36`；`minSdk 30`（Android 11）、`targetSdk 35`；AGP 8.7.3、Kotlin 2.1.20、Compose BOM 2024.12.01。
+
+```bash
+# 单元测试（纯 JVM，不需要设备）
+./gradlew :core:test
+
+# 打包调试 APK（验证 rootfs、jniLibs 旧式解压、AIDL、Compose 的完整路径）
+./gradlew :app:assembleDebug
+
+# 真机测试用：并排安装、包名加 .dev 后缀，保留原数据
+./gradlew :app:assembleDebug -PdevInstall
+
+# 跨语言契约与集成测试（需额外工具链）
+./gradlew :core:cliTest                        # Python 3.10+，真实 CLI 子进程
+./gradlew :core:relayTest                      # Go，先 go build 出网关再跑全链路
+
+# 重新生成 README 中 generated 标记之间的清单
+./gradlew updateReadme
+
+# 重建沙箱运行环境（按 tools/sandbox/runtime/sources.lock 校验后拼 rootfs）
+python3 tools/sandbox/build-runtime.py
+```
+
+CI（`.github/workflows/ci.yml`）在 ubuntu-latest 上跑四个作业：`core`（`:core:test`）、`cli`（`:core:cliTest` + `tools/i18n` 的 Python 单测与译文检查）、`app`（`:app:testDebugUnitTest :app:assembleDebug :app:compileDebugAndroidTestKotlin`）、`relay`（`:core:relayTest`）。**只有 CI，发布仍是手工流程**。
+
+注意：`splits` 只在构建 perf/release 时对 arm64-v8a 出小包（`app-universal-*`、`app-arm64-v8a-*`）；另有 `:app:assemblePerf`（不可调试、可被性能工具采样）与 `:app:assembleLogs`（可 `adb run-as`、首次启动即记 Trace）。沙箱原生程序只有 arm64 版本，其他架构仍可安装但显示「此设备不支持沙箱」。
+
+## 配置项
+
+| 项 | 位置 / 默认值 |
 |---|---|
-| **Apps** | 支付宝, Android 设置, 百家号, 哔哩哔哩, BOSS直聘, Chrome, 得到, 抖音, 飞书, Gmail, 京东, 即刻, 快手, 领英, 美团, 拼多多, QQ邮箱, 淘宝, Telegram, 今日头条, Uber, Uber Eats, 微信, 微博, WhatsApp, X, 闲鱼, 小红书, 知乎 |
-| **Websites** | Amazon, 哔哩哔哩, Google Calendar, 豆瓣, 抖音, GitHub, Instagram, Gmail, Google Maps, Telegram, 百度贴吧, 微博, 搜狗微信, WhatsApp, 小红书, 小宇宙, YouTube, 知乎, BOSS直聘 |
-| **How-to skills** | 改 Mika 自己的设置, 把内容整理成文字, 处理 PDF 文档, 查清一件事, 消息与邮件, 写技能 |
-<!-- generated:knowledge:end -->
+| Gradle JVM 参数 | `gradle.properties`：`-Xmx2g`，UTF-8 |
+| 测试后不卸载 APK | `android.injected.androidTest.leaveApksInstalledAfterRun=true`（卸载会丢无线调试配对与无障碍授权） |
+| `-PdevInstall` | debug 包加 `.dev` 后缀、名称变 Mika Dev |
+| `-PupdateSnapshots` | 重新生成循环消息序列与提示词表面的金样 |
+| `-PmikaPython` | CLI 测试用的解释器，默认 `python3` |
+| `-Ptimeout` / `-Pmodel` / `-Pkeep` | `:core:chatgptSignInCheck` 的参数 |
+| 每任务步数上限 | 设置 › 任务运行 › 步数上限（1–500，0 为不限制，默认不设） |
+| 做事方式 | 全局开关，默认询问（Ask），值存 `ApprovalStore` 的 JSON |
+| 电脑连接端口 | `McpSettings.port`，1024–65535，默认 8765 |
 
-</details>
+## 已知限制 / 待办
 
-<details>
-<summary>Supported model providers</summary>
+- **本 Fork 没有任何本地功能改动**：`docs/nsync/` 的四项接口与话语账本都属于草案，Mika 侧尚无「主动开口」「知道自己说过什么」「收集回执」的实现。
+- **落后上游**：本仓库停在 v0.1.39 阶段的代码（`0c9e27d1` 之上加文档提交），上游 2026-12-06 已发到 v0.1.55，差 1217 个提交。要构建的话，建议先按 `docs/dev/upstream-sync.md` 的方式 `git pull --ff-only` 再编译。
+- 据 `upstream-sync.md` 的实测记录（2026-11-12 快照）：全仓没有 `NotificationListenerService`，事件驱动缺失；长步骤进度指标（`progress_metric`）未实现；`GuideRecommender` 只在开工时匹配一次。这些是上游的状态，不是本 Fork 的改动。
+- 上游 `TaskRun` 里 `reviewFinalAnswer = false`，`Grounding` / `Verifier` 未启用，回答都记为「未核实」（见 `docs/dev/roadmap.md`）。
+- 从本 Fork 构建的 APK **不是官方包**：上游的更新检查只认 `wangzan101/Mika` 的 Releases，自行构建的包与官方签名/更新通道不一致。
+- `README.en.md` 只有一行占位（英文说明已并入 `README.md`），这是上游遗留状态。
 
-<!-- generated:providers:start -->
-<!-- Generated by ./gradlew updateReadme; do not edit by hand -->
-Presets for DeepSeek, 通义千问, Kimi, 智谱, 智谱 Coding Plan, 硅基流动, 火山方舟, MiniMax, 阶跃星辰, 腾讯混元, 百度千帆, OpenRouter, Requesty, OpenCode Go, Anthropic, Gemini, OpenAI, xAI, Mistral, Groq, Ollama, LM Studio and more; for any other provider pick Custom (自定义), which takes any OpenAI-compatible, Anthropic, Gemini or OpenAI Responses endpoint.
-<!-- generated:providers:end -->
+## 许可证
 
-You can also skip the key and sign in with a ChatGPT (Plus / Pro), xAI / Grok or OpenRouter account. Steps for adding a model, and what to know about each sign-in, are in [models and sign-in](docs/models.en.md).
+[Apache-2.0](LICENSE) · [NOTICE](NOTICE) · [第三方组件清单](licenses/THIRD_PARTY_NOTICES.md)。沙箱以子进程方式运行 GPL/LGPL 组件（PRoot、talloc），未链接进 APK，来源与源码发布方式见 `tools/sandbox/README.md`。
 
-</details>
+## 相关仓库
 
-## Which phones
-
-| | Requirement |
-|---|---|
-| Chat, web, files | Android 11 or later |
-| Operating phone apps | Android 12 or later; **Android 14+ recommended** (the background screen has its own focus, so it doesn't get in the way of your typing on the main screen) |
-| Linux sandbox | arm64 devices |
-
-Not sure your phone is up to it? Run Settings › Recovery & repair › **Compatibility self-check**: 12 checks in about a minute, and you can [send us the results](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml) in one tap.
-
-## Privacy & safety
-
-- **There is no Mika server**: what you say and what's on your screen go only to the model provider you set up.
-- API keys and memories are stored encrypted on the phone; conversations and run records stay on the device; update checks only contact GitHub.
-- Operating third-party apps and websites automatically may break their terms of service, so use your own judgment. For anything important, use Ask mode and check the results. See the [disclaimer](docs/disclaimer.en.md).
-
-<details>
-<summary><b>FAQ</b></summary>
-
-**Wireless debugging turned itself off?** Android turns it off when you change Wi-Fi or restart. With your permission, Mika turns it back on by itself; if it still can't connect, go back to "Set up phone control" and pair again.
-
-**Can't find wireless debugging on my phone?** Some phone systems leave it out. You can start the phone helper from a computer over USB instead; see the [setup guide](docs/setup-guide.en.md).
-
-**Some screens can't be read or captured?** Pages like payments and password entry block screenshots, so Mika asks you to take over there.
-
-**Can I use a model running on my own computer?** Yes: pick "Custom" as the provider and enter its address on your local network.
-
-**Is the app in English?** Yes. The app UI comes in English, Arabic, Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, Portuguese, Russian and Indonesian, follows your system language, and can be switched in Settings › Language. The built-in app and website knowledge is written in Chinese, but that doesn't limit you: the model reads it fine, and you can talk to Mika in English.
-
-**Where do updates come from?** Only from this repository's [Releases](https://github.com/wangzan101/Mika/releases); you can also upgrade in the app from About › Check for updates.
-
-More answers are in the [FAQ](docs/faq.en.md).
-
-</details>
-
-## Community & contributing
-
-- **Docs**: all docs and a suggested reading order are in the [docs index](docs/README.en.md)
-- **Community**: join the [X group chat](https://x.com/i/chat/group_join/g2116926829198246025/48B52j5svL); to reach the author on WeChat, scan the QR code in the app under About › Contact the author (mention Mika in your request)
-- **Follow the author**: X [@wangzan101](https://x.com/wangzan101)
-- **Report a problem**: [open an issue](https://github.com/wangzan101/Mika/issues/new/choose); About › Send feedback in the app can attach diagnostics
-- **Contribute**: add usage knowledge for an app or website (plain text, no code needed), or contribute code; see the [contributing guide](.github/CONTRIBUTING.md)
-
-## Star History
-
-<a href="https://star-history.com/#wangzan101/Mika&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&theme=dark&v=20261110-2017" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&v=20261110-2017" width="600" />
-  </picture>
-</a>
-
-## Contributors
-
-Thanks to everyone who has helped build Mika:
-
-<a href="https://github.com/wangzan101/Mika/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=wangzan101/Mika&max=100&columns=12" alt="Contributors" />
-</a>
-
-## License
-
-[Apache-2.0](LICENSE) · [NOTICE](NOTICE) · [Third-party components](licenses/THIRD_PARTY_NOTICES.md)
+- 上游：[wangzan101/Mika](https://github.com/wangzan101/Mika)（本文档与代码的来源，问题的正确归属地）
